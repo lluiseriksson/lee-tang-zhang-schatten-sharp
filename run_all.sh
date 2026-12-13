@@ -37,6 +37,7 @@ echo "=== LAYER 5: Clean LaTeX Manuscript Build ==="
   cd paper
   pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
   pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
+  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
   if grep -E 'Warning|Overfull|Underfull' main.log; then
     echo "LATEX WARNING OR OVERFULL/UNDERFULL FOUND"
     exit 1
