@@ -269,3 +269,37 @@ def test_negative_control_ast_auditor_catches_violations() -> None:
         good = Path(td) / "good.py"
         good.write_text("from fractions import Fraction\nx = Fraction(3, 2)\n", encoding="utf-8")
         assert audit_ast(good) == (0, 0, 0)
+
+
+class TestCommutingThresholdP2To4:
+    """Verify the if-and-only-if commuting decoupled threshold on p in [2, 4]."""
+
+    @pytest.mark.parametrize("p", [2.0, 2.25, 2.5, 3.0, 3.5, 3.9, 4.0])
+    def test_pointwise_hyperbolic_superadditivity(self, p):
+        """(h + k)^p >= h^p + k^p + (2^p - 2)(hk)^{p/2} for all h, k >= 0 when 2 <= p <= 4."""
+        u = np.linspace(0.0, 6.0, 400)
+        h = np.exp(u)
+        k = np.exp(-u)
+        lhs = (h + k) ** p
+        rhs = h ** p + k ** p + (2.0 ** p - 2.0) * (h * k) ** (p / 2.0)
+        assert np.all(lhs >= rhs - 1e-10 * lhs)
+
+    @pytest.mark.parametrize("p", [2.1, 2.5, 3.0, 3.5, 3.95, 4.0])
+    def test_commuting_decoupled_holds_for_p_in_2_4(self, p):
+        """||H + K||_p^p >= (1 + ||HK||_{p/2})^p + (1 - ||HK||_{p/2})^p for commuting PSD ||H||_p=||K||_p=1."""
+        rng = np.random.default_rng(202604 + int(round(p * 100)))
+        for n in [2, 3, 5, 10]:
+            for _ in range(80):
+                h = rng.exponential(scale=1.0, size=n)
+                k = rng.exponential(scale=1.0, size=n)
+                # Also stress near-singular and correlated diagonals
+                if rng.random() < 0.35:
+                    k = h ** rng.uniform(0.2, 3.0)
+                h = h / (np.sum(h ** p) ** (1.0 / p))
+                k = k / (np.sum(k ** p) ** (1.0 / p))
+                lhs = float(np.sum((h + k) ** p))
+                D = float(np.sum((h * k) ** (p / 2.0)) ** (2.0 / p))
+                D = min(D, 1.0)
+                rhs = (1.0 + D) ** p + (1.0 - D) ** p
+                assert lhs >= rhs - 1e-11
+

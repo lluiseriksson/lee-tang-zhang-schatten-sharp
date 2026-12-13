@@ -61,17 +61,17 @@ For integers $m \ge 2$, $n \ge 1$, and exponent $p \in [1, \infty]$, let $c_p^{\
 \]
 where $|A| = (A^*A)^{1/2}$, and let $c_p^{\mathrm{rk}1}(m,n)$ denote the restriction to rank-at-most-one summands. Tang and Zhang (2026) generalized Eun-Young Lee's problem ($m=2$) to arbitrary $m \ge 2$, established $c_1(m)=1$, $c_2(m)=\sqrt{(1+\sqrt{m})/2}$, and $c_\infty(m)=\sqrt{m}$, and conjectured a closed formula $\TZ_{p,m}$ for all finite $p>1$. Recently, Zeng, Liu, and Ratnavelu (2026) and Pang (2026) disproved the conjecture throughout $1 < p < 2$, while leaving open the true sharp sub-Hilbertian constant, arbitrary-rank fixed-dimension constants, and all-dimensional odd-integer exponents.
 
-We resolve these problems via a unified polar-factorization Schatten and H\"older method and prove five main theorems:
+We address these questions via a unified polar-factorization Schatten and H\"older method and prove five main theorems:
 (1) For every $n \ge 2$, every $m \ge n$, and every $p \in [1,\infty]$, we determine the exact all-rank constant $c_p^{\mathrm{abs}}(m,n)$ completely: $c_p^{\mathrm{abs}}(m,n) = C_{p,n}^{\star}$ for $1 < p < 2$ and $c_p^{\mathrm{abs}}(m,n) = \TZ_{p,n}$ for $2 \le p < \infty$, where
 \[
   C_{p,d}^{\star} := \max_{x>1} \frac{(x+d-1)^{1/2}\,(x^q+d-1)^{1/(2q)}}{(x^p+d-1)^{1/p}},
   \qquad q := \frac{p}{2-p}.
 \]
-In particular, this settles all $2\times 2$ complex matrices across all $m \ge 2$ and all $p \in [1,\infty]$, and strictly improves Zhang's bound $n^{1/2-1/(2p)}$ for every $1<p<\infty$.
-(2) For every $m \ge 2$, $n \ge 1$, and $1 < p < 2$, we prove $c_p^{\mathrm{rk}1}(m,n) = C_{p,\min(m,n)}^{\star}$, and classify all arbitrary-rank equality cases whenever $m \ge n \ge 2$ and $1 < p < \infty$: every nonzero summand must have rank one, forming the unique bi-equiangular simplex when $m=n$ and an exact isotropic-cone tight frame when $m>n$.
-(3) In the dimension-free problem for arbitrary complex matrices $A,B \in \M_n(\C)$ ($n \ge 1$), we prove the unconditional cubic sharp constant $c_3(2) = 2^{-1/3}\varphi^{5/6}$ (with $\varphi = (1+\sqrt{5})/2$), together with a sharp commuting $3\times 3$ diagonal barrier at $p=4$ showing why decoupled $(a,b,D)$ trace lower bounds fail for every $p > 4$.
-(4) We establish the complete analytic theory of $C_{p,d}^{\star}$: uniqueness of its critical point, strict separation $\TZ_{p,d} < C_{p,d}^{\star} < d^{1/2-1/(2p)}$, the universal large-$d$ limit $2^{-1/p}$ for all $p \in (1,\infty)$, and a $C^\infty$ yet non-analytic instanton phase transition at $p=2$ with explicit leading splitting proportional to $(1+\sqrt{d})^{-p/(2-p)-1-d^{-1/2}}$.
-(5) At the benchmark $(d,p) = (2,3/2)$, we derive the exact quadratic-surd constant $c_{3/2}^{\mathrm{abs}}(m,2) = c_{3/2}^{\mathrm{rk}1}(2,n) = ((107+51\sqrt{17})/256)^{1/6} = 1.0364143573\ldots$, supported by zero-float algebraic sum-of-squares certificates and a constructive pure-\texttt{Init} Lean 4.36.0 formalization.
+In particular, this settles all $2\times 2$ complex matrices across all $m \ge 2$ and all $p \in [1,\infty]$, and strictly improves Zhang's bound $\min\{m,n\}^{1/2-1/(2p)}$ whenever $m \ge n \ge 2$ and $1 < p < \infty$.
+(2) For every $m \ge 2$, $n \ge 1$, and $1 < p < 2$, we prove $c_p^{\mathrm{rk}1}(m,n) = C_{p,\min(m,n)}^{\star}$ (strictly improving Zhang's bound for rank-one summands across all $m, n \ge 2$), and classify all arbitrary-rank equality cases whenever $m \ge n \ge 2$ and $1 < p < \infty$: every nonzero summand must have rank one, forming the unique bi-equiangular simplex when $m=n$ (and likewise for rank-one equality whenever $m \le n$) and an exact isotropic-cone tight frame when $m>n$.
+(3) In the dimension-free problem for arbitrary complex matrices $A,B \in \M_n(\C)$ ($n \ge 1$), we prove the unconditional cubic sharp constant $c_3(2) = 2^{-1/3}\varphi^{5/6}$ (with $\varphi = (1+\sqrt{5})/2$), together with an exact $p=4$ threshold theorem for the decoupled trace lower bound $\|H+K\|_p^p \ge (1+\|HK\|_{p/2})^p + (1-\|HK\|_{p/2})^p$ ($\|H\|_p=\|K\|_p=1$): it holds for all commuting pairs $(H,K)$ if and only if $p \in [2,4]$ (and for all non-commuting pairs at $p \in \{2,3,4\}$), failing for every $p > 4$ already on commuting $3\times 3$ diagonal matrices.
+(4) We establish the complete analytic theory of $C_{p,d}^{\star}$: uniqueness of its critical point, strict separation $\TZ_{p,d} < C_{p,d}^{\star} < d^{1/2-1/(2p)}$, the large-$d$ limit $2^{-1/p}$ for every fixed $p \in (1,\infty)$, and a $C^\infty$ yet non-analytic instanton phase transition at $p=2$ with explicit leading splitting proportional to $(1+\sqrt{d})^{-p/(2-p)-1-d^{-1/2}}$.
+(5) At the benchmark $(d,p) = (2,3/2)$, we derive the exact quadratic-surd constant $c_{3/2}^{\mathrm{abs}}(m,2) = c_{3/2}^{\mathrm{rk}1}(2,n) = ((107+51\sqrt{17})/256)^{1/6} = 1.0364143573\ldots$, accompanied by zero-float algebraic sum-of-squares certificates and a constructive pure-\texttt{Init} Lean 4.36.0 formalization of all 26 core scalar algebraic and rational-enclosure certificates. The dimension-free arbitrary-rank constant $c_p(m)$ for $m < n$ remains open for $m=2$, $p \in (1,\infty)\setminus\{2,3,4\}$, and for $m \ge 3$, $p \in (1,\infty)\setminus\{2\}$.
 \end{abstract}
 
 \section{Introduction}
@@ -120,7 +120,7 @@ This left four fundamental open problems:
   \item What is the analytic transition between the sub-Hilbertian regime $1 < p < 2$ and the super-Hilbertian regime $p \ge 2$ at the critical exponent $p = 2$?
 \end{enumerate}
 
-In this paper we give a complete and unified resolution to all four questions.
+In this paper we resolve all four questions completely in their respective regimes: the rank-one problem for all $(m,n,p)$, the arbitrary-rank fixed-dimension problem for all $m \ge n \ge 2$ and all $p \in [1,\infty]$, the dimension-free arbitrary-rank cubic constant $c_3(2)$ together with an exact $p=4$ threshold theorem for commuting decoupled trace bounds, and the analytic phase transition at $p=2$. The dimension-free arbitrary-rank constant $c_p(m)$ for $m < n$ remains open for $m = 2$, $p \in (1,\infty)\setminus\{2,3,4\}$, and for $m \ge 3$, $p \in (1,\infty)\setminus\{2\}$ (see Section~\ref{sec:benchmark}).
 
 \subsection{Main Results}
 
@@ -169,7 +169,7 @@ Let $m \ge 1$ and $n \ge 2$ be integers, and let $A_1,\dots,A_m \in \M_n(\C)$ be
     \end{cases}
   \end{equation}
 \end{enumerate}
-In particular, for $n = 2$ (all $2\times 2$ complex matrices, arbitrary rank, and every $m \ge 2$), \eqref{eq:thm1-exact} determines $c_p^{\mathrm{abs}}(m,2)$ completely for all $p \in [1,\infty]$. Moreover, for every $m \ge 1$, $n \ge 2$, and $1 < p < \infty$, \eqref{eq:thm1-sub} and \eqref{eq:thm1-sup} strictly sharpen Zhang's bound $n^{1/2-1/(2p)}$.
+In particular, for $n = 2$ (all $2\times 2$ complex matrices, arbitrary rank, and every $m \ge 2$), \eqref{eq:thm1-exact} determines $c_p^{\mathrm{abs}}(m,2)$ completely for all $p \in [1,\infty]$. Moreover, whenever $m \ge n \ge 2$ (so $d = \min\{m,n\} = n$), \eqref{eq:thm1-exact} strictly sharpens Zhang's bound $d^{1/2-1/(2p)}$ for every $1 < p < \infty$; when $m < n$, \eqref{eq:thm1-sub} and \eqref{eq:thm1-sup} provide sharp rank-dependent bounds $C_{p,r}^{\star}$ and $\TZ_{p,r}$ (which beat $m^{1/2-1/(2p)}$ whenever $r \le m$, though for $r > m$ Zhang's $m^{1/2-1/(2p)}$ can be smaller).
 \end{theorem}
 
 \begin{theorem}[Exact rank-one constant for all $(m,n,p)$ and all-rank tight-frame rigidity]
@@ -219,12 +219,12 @@ Let $\varphi := (1+\sqrt{5})/2$ be the golden ratio and $s_0 := \sqrt{5}-2 = \va
   \end{equation}
   Consequently, $c_3(2) = \TZ_{3,2} = 2^{-1/3}\varphi^{5/6} = 1.1852583812\ldots$.
   \item Equality in \eqref{eq:c3-bound} is attained for every $n \ge 2$ by any weighted orthogonal direct sum $\bigoplus_{j=1}^{\ell} \alpha_j (u_j v_{j,1}^*, u_j v_{j,2}^*)$, where $\alpha_j > 0$, $\{u_j\}$ is orthonormal, the planes $\operatorname{span}\{v_{j,1}, v_{j,2}\}$ are pairwise orthogonal, and $\langle v_{j,1}, v_{j,2}\rangle = s_0$. Conversely, every nonzero extremizer $(A,B)$ with $H = |A|$, $K = |B|$, and relative polar unitary $W$ satisfies $\|H\|_3 = \|K\|_3$, $\|HK\|_{3/2} = s_0 \|H\|_3^2$, $WKW^* = H$, $P_H W^* P_H = s_0 P_H$ (where $P_H$ is the orthogonal projection onto $\Ran(H)$), and $H^{1/2}K^2 H^{1/2} = s_0^2 H^3$.
-  \item \emph{Sharp $p=4$ commuting diagonal barrier.} Consider the decoupled lower bound
+  \item \emph{Exact $p=4$ commuting threshold.} Consider the decoupled lower bound
   \begin{equation}\label{eq:decoupled-hk}
     \|H+K\|_p^p \ge \bigl(1 + \|HK\|_{p/2}\bigr)^p + \bigl(1 - \|HK\|_{p/2}\bigr)^p
     \qquad (H, K \ge 0,\; \|H\|_p = \|K\|_p = 1).
   \end{equation}
-  Inequality \eqref{eq:decoupled-hk} holds unconditionally for $p \in \{2, 3, 4\}$ across all $n \ge 1$, but \emph{strictly fails for every $p > 4$} already on commuting $3\times 3$ diagonal matrices $H_\varepsilon = (1+\varepsilon^p)^{-1/p}\diag(\varepsilon,1,0)$ and $K_\varepsilon = (1+\varepsilon^p)^{-1/p}\diag(\varepsilon,0,1)$ as $\varepsilon \to 0^+$.
+  For commuting positive semidefinite matrices $H, K \in \M_n(\C)$ (all $n \ge 1$), inequality \eqref{eq:decoupled-hk} holds \emph{if and only if} $p \in [2, 4]$ (via the pointwise superadditivity $(h+k)^p \ge h^p + k^p + (2^p-2)(hk)^{p/2}$ and convexity of $t \mapsto ((1+t^{2/p})^p+(1-t^{2/p})^p)/2$ on $[0,1]$ for $p \in [2,4]$). For general non-commuting pairs $(H,K)$, \eqref{eq:decoupled-hk} holds unconditionally at $p \in \{2, 3, 4\}$ across all $n \ge 1$, while for \emph{every} $p > 4$ it strictly fails already on commuting $3\times 3$ diagonal matrices $H_\varepsilon = (1+\varepsilon^p)^{-1/p}\diag(\varepsilon,1,0)$ and $K_\varepsilon = (1+\varepsilon^p)^{-1/p}\diag(\varepsilon,0,1)$ as $\varepsilon \to 0^+$.
 \end{enumerate}
 \end{theorem}
 
@@ -531,6 +531,8 @@ For $1 < p < 2$, \eqref{eq:left-sub} then gives
   = \frac{x_*^q - 1}{x_*^q + n - 1} \qquad (j \ne k).
 \]
 In contrast, when $m > n$, \eqref{eq:cone-cond} and \eqref{eq:frame-sum} admit continuous families of non-equiangular extremizers. For instance, at $n = 2$ and $m = 3$, taking $v_k = \bigl(\sqrt{x_*/(x_*+1)},\, e^{i\theta_k}\sqrt{1/(x_*+1)}\bigr)^T$ with weights $(r_1, r_2, r_3) = (x_*+1)\bigl(\frac{2}{5}, \frac{3}{10}, \frac{3}{10}\bigr)$ and phases $e^{i\theta_1} = 1$, $e^{i\theta_{2,3}} = -\frac{2}{3} \pm i\frac{\sqrt{5}}{3}$ satisfies $\sum_{k=1}^{3} r_k e^{i\theta_k} = 0$, hence $\sum_{k=1}^{3} r_k v_k v_k^* = \diag(x_*,1)$, while $\operatorname{Re}\langle v_1, v_2\rangle \ne \operatorname{Re}\langle v_2, v_3\rangle$.
+
+Finally, we establish rank-one simplex uniqueness in \eqref{eq:thm2-rk1} when $2 \le m < n$ (so $d = m$). Suppose rank-at-most-one matrices $A_1,\dots,A_m \in \M_n(\C)$ attain $c_p^{\mathrm{rk}1}(m,n)$. Since $r = \rank(M) \le m$ and $C_{p,r}^{\star} < C_{p,m}^{\star}$ (respectively $\TZ_{p,r} < \TZ_{p,m}$) for $r < m$, equality forces $\rank(M) = m$, so every $A_k = r_k u_k v_k^*$ is nonzero ($r_k > 0$) and $v_1,\dots,v_m$ form a basis of the $m$-dimensional subspace $E := \Ran(M) \subset \C^n$. After a right unitary transformation on $\C^n$ mapping $E$ onto $\C^m \oplus \{0\}$ and positive scaling, we have $M = M_* \oplus 0_{n-m}$ with $M_* = \diag(x_*, 1, \dots, 1) \in \M_m(\C)$ and $v_k \in \C^m \oplus \{0\}$. Writing $\tilde{v}_k \in \C^m$ for the restriction of $v_k$ to $\C^m$, the matrix $Y$ is supported on $\C^m$, so \eqref{eq:Gq-identity} holds with $M_*^{q-1} \oplus 0_{n-m}$ in place of $M_*^{q-1}$, and the exact same calculation as for $m = n$ yields $|\langle \tilde{v}_k, e_1\rangle|^2 = x_*/(x_*+m-1)$ and $V_0 V_0^* = M_*$ where $V_0 = (\sqrt{r_1}\tilde{v}_1,\dots,\sqrt{r_m}\tilde{v}_m) \in \M_m(\C)$. Hence $V_0^* M_*^{-1} V_0 = I_m$, forcing $r_k = (x_*+m-1)/m$ and $\langle v_j, v_k\rangle = (x_*-1)/(x_*+m-1)$ ($j \ne k$) after phase alignment $\langle v_k, e_1\rangle > 0$. Moreover, $L = c\, G^q$ (for $1<p<2$) or $L = \frac{x_*+m-1}{x_*} Y e_1 e_1^* Y^*$ (for $2 \le p < \infty$) uniquely determines the Gram matrix $(\langle u_j, u_k\rangle)_{j,k=1}^{m}$ to be $\langle u_j, u_k\rangle = (x_*^q-1)/(x_*^q+m-1)$ ($j \ne k$) for $1<p<2$, and $\langle u_j, u_k\rangle = 1$ (so $u_k = u$ for a single unit vector $u \in \C^n$) for $2 \le p < \infty$. Since a Gram matrix determines the $m$-tuple $(u_1,\dots,u_m)$ in $\C^n$ uniquely up to a common left unitary in $\M_n(\C)$, this completes the proof of (iii).
 \end{proof}
 
 \section{Analytic Structure and the \texorpdfstring{$C^\infty$}{C-infinity} Non-Analytic Phase Transition}
@@ -626,7 +628,7 @@ Therefore $x_{p,d}^{\star} = d^{1/p}(1 + o(1))$, $(x_{p,d}^{\star})^q + d - 1 = 
 \[
   C_{p,d}^{\star} = \frac{d^{1/2}\cdot d^{1/(2p)}}{(2d)^{1/p}}\bigl(1 + o(1)\bigr) = 2^{-1/p}\, d^{\frac{1}{2}-\frac{1}{2p}}\bigl(1 + o(1)\bigr),
 \]
-proving \eqref{eq:large-d} uniformly for every $p \in (1,\infty)$.
+proving \eqref{eq:large-d} for every fixed $p \in (1,\infty)$.
 
 (iv) \emph{$C^\infty$ non-analytic instanton phase transition at $p = 2$.}
 Fix $d \ge 2$ and let $p = 2 - \varepsilon$ with $\varepsilon \to 0^+$, so $q = \frac{2-\varepsilon}{\varepsilon} \to \infty$. Define $h_\varepsilon(x) := \log\frac{\sqrt{x(x+d-1)}}{(x^p+d-1)^{1/p}}$, whose unique maximizer on $(1,\infty)$ is $x_0(\varepsilon) := x_{2-\varepsilon,d}^{\mathrm{TZ}}$. Because $\Phi(x,\varepsilon) := x^{2-\varepsilon} - 2x - (d-1)$ is real-analytic near $(x_2, 0)$ (where $x_2 := 1 + \sqrt{d}$) with $\partial_x \Phi(x_2, 0) = 2x_2 - 2 = 2\sqrt{d} > 0$, the analytic implicit function theorem implies that $\varepsilon \mapsto x_0(\varepsilon)$ and $\varepsilon \mapsto \TZ_{2-\varepsilon, d} = \exp(h_\varepsilon(x_0(\varepsilon)))$ are real-analytic in a neighborhood of $\varepsilon = 0$. Implicit differentiation of $x_0(\varepsilon)^{2-\varepsilon} - 2x_0(\varepsilon) = d-1$ at $\varepsilon = 0$ gives
@@ -657,7 +659,35 @@ Using \eqref{eq:x0-deriv} and $x_0(\varepsilon) = x_2 + x_0'(0)\varepsilon + O(\
 \]
 Exponentiating and multiplying by $\TZ_{2-\varepsilon, d} = \sqrt{(1+\sqrt{d})/2}\,(1 + O(\varepsilon))$ gives \eqref{eq:instanton}.
 
-Finally, for every integer $k \ge 0$, repeated differentiation of $h_\varepsilon'(x_*(\varepsilon)) + \delta_\varepsilon'(x_*(\varepsilon)) = 0$ and of $\Delta(\varepsilon) := C_{2-\varepsilon, d}^{\star} - \TZ_{2-\varepsilon, d}$ via Fa\`a di Bruno's formula shows that every $\varepsilon$-derivative of $x_*(\varepsilon) - x_0(\varepsilon)$ and $\Delta(\varepsilon)$ is bounded by $O(\varepsilon^{-2k} x_0(\varepsilon)^{-q}) \to 0$ as $\varepsilon \to 0^+$ (faster than any power of $\varepsilon$). Hence $\lim_{p \to 2^-} \frac{d^k}{dp^k} C_{p,d}^{\star} = \frac{d^k}{dp^k}\TZ_{p,d}\big|_{p=2}$ for every $k \ge 0$, proving that $p \mapsto C_p(d)$ belongs to $C^\infty(1,\infty)$. If $p \mapsto C_p(d)$ were real-analytic at $p = 2$, it would coincide with the real-analytic function $p \mapsto \TZ_{p,d}$ on some interval $(2-\eta, 2)$, contradicting $C_{p,d}^{\star} > \TZ_{p,d}$ from part~(ii).
+Finally, we prove rigorously that $p \mapsto C_p(d)$ belongs to $C^\infty(1,\infty)$ yet is not real-analytic at $p = 2$. Let $\rho := \inf_{x \in I} x = x_2 - 1/2 > 1.9 > 1$, and choose $\varepsilon_1 \in (0, 1/4)$ small enough that $(d-1)\rho^{-q} \le 1/2$, $x_0(\varepsilon) \in I$, $x_*(\varepsilon) \in I$, and $|h_\varepsilon''(x) + \delta_\varepsilon''(x)| \ge c_0 := |h_0''(x_2)|/2 > 0$ for all $(x, \varepsilon) \in I \times (0, \varepsilon_1]$.
+
+\emph{Step 1: Mixed partial derivative bounds for $\delta_\varepsilon(x)$.}
+Since $\partial_x(x^{-q}) = -q x^{-1} x^{-q}$ and $\partial_\varepsilon(x^{-q}) = \frac{2}{\varepsilon^2}(\log x) x^{-q}$ (as $q = \frac{2}{\varepsilon} - 1$), a straightforward induction on $a + b$ shows that every mixed partial derivative $\partial_x^a \partial_\varepsilon^b (x^{-q})$ is a finite linear combination of terms $\varepsilon^{-r}(\log x)^s x^{-a} x^{-q}$ with $r \le a + 2b$ and $0 \le s \le b$, hence satisfies $|\partial_x^a \partial_\varepsilon^b (x^{-q})| \le A_{a,b} \varepsilon^{-(a+2b)} \rho^{-q}$ uniformly on $I \times (0,\varepsilon_1]$. Because $\log(1+w)$ is real-analytic with bounded derivatives of all orders on $|w| \le 1/2$ and $\frac{1}{2q} = \frac{\varepsilon}{2(2-\varepsilon)}$ is smooth on $[0, \varepsilon_1]$, the product and chain rules yield constants $B_{a,b} > 0$ such that
+\begin{equation}\label{eq:delta-partials}
+  \bigl|\partial_x^a \partial_\varepsilon^b \delta_\varepsilon(x)\bigr| \le B_{a,b}\, \varepsilon^{-(a+2b)} \rho^{-q}
+  \qquad \forall (x,\varepsilon) \in I \times (0,\varepsilon_1],\; a, b \ge 0.
+\end{equation}
+
+\emph{Step 2: Inductive derivative bounds for $x_*(\varepsilon) - x_0(\varepsilon)$.}
+We prove by strong induction on $k \ge 0$ that there exists $M_k > 0$ such that
+\begin{equation}\label{eq:xstar-deriv-bound}
+  \bigl|x_*^{(k)}(\varepsilon) - x_0^{(k)}(\varepsilon)\bigr| \le M_k\, \varepsilon^{-2k-1} \rho^{-q}
+  \qquad \forall \varepsilon \in (0, \varepsilon_1].
+\end{equation}
+The base case $k = 0$ holds because $|x_*(\varepsilon) - x_0(\varepsilon)| = O(\rho^{-q})$. Suppose \eqref{eq:xstar-deriv-bound} holds for all $0 \le j \le k-1$ ($k \ge 1$). In particular, since $\varepsilon^{-2j-1}\rho^{-q} \to 0$ as $\varepsilon \to 0^+$ and $x_0$ is smooth on $[-\varepsilon_1, \varepsilon_1]$, all derivatives $x_*^{(j)}(\varepsilon)$ ($0 \le j \le k-1$) are uniformly bounded on $(0, \varepsilon_1]$. Differentiate the identity
+\[
+  h_\varepsilon'(x_*(\varepsilon)) - h_\varepsilon'(x_0(\varepsilon)) = -\delta_\varepsilon'(x_*(\varepsilon))
+\]
+$k$ times with respect to $\varepsilon$. By the multivariate chain rule, the $k$-th derivative of $h_\varepsilon'(x_*(\varepsilon))$ equals $h_\varepsilon''(x_*(\varepsilon)) x_*^{(k)}(\varepsilon) + P_k(\varepsilon, x_*(\varepsilon), x_*'(\varepsilon), \dots, x_*^{(k-1)}(\varepsilon))$, where $P_k$ is a fixed polynomial in the bounded partial derivatives $\partial_x^a \partial_\varepsilon^b h_\varepsilon'(x)$ ($a+b \le k$) and the lower-order derivatives $x^{(1)}, \dots, x^{(k-1)}$, and the same polynomial $P_k$ gives the $k$-th derivative of $h_\varepsilon'(x_0(\varepsilon))$. Similarly, $-\frac{d^k}{d\varepsilon^k}[\delta_\varepsilon'(x_*(\varepsilon))] = -\delta_\varepsilon''(x_*(\varepsilon)) x_*^{(k)}(\varepsilon) + Q_k(\varepsilon)$, where $Q_k(\varepsilon)$ is a finite sum of products of $\partial_x^{a+1}\partial_\varepsilon^b \delta_\varepsilon(x_*(\varepsilon))$ ($a+b \le k$, with $b \ge 1$ or $a \ge 2$) and bounded lower-order derivatives $x_*^{(j)}(\varepsilon)$ ($1 \le j \le k-1$). Moving $-\delta_\varepsilon''(x_*(\varepsilon)) x_*^{(k)}(\varepsilon)$ to the left yields
+\begin{align*}
+  \bigl(h_\varepsilon''(x_*) + \delta_\varepsilon''(x_*)\bigr)\bigl(x_*^{(k)} - x_0^{(k)}\bigr)
+  &= -\bigl(h_\varepsilon''(x_*) - h_\varepsilon''(x_0) + \delta_\varepsilon''(x_*)\bigr) x_0^{(k)}\\
+  &\quad - \bigl(P_k(\varepsilon, x_*, \dots, x_*^{(k-1)}) - P_k(\varepsilon, x_0, \dots, x_0^{(k-1)})\bigr) + Q_k(\varepsilon).
+\end{align*}
+By \eqref{eq:delta-partials}, $|\delta_\varepsilon''(x_*)| \le B_{2,0}\varepsilon^{-2}\rho^{-q}$ and $|Q_k(\varepsilon)| \le C_k \varepsilon^{-(2k+1)}\rho^{-q}$ (the worst exponent $a+1+2b \le 2k+1$ occurs at $(a,b) = (0,k)$). By Lipschitz continuity of $h_\varepsilon''$ and $P_k$ on the bounded domain together with the inductive hypothesis \eqref{eq:xstar-deriv-bound} for $j \le k-1$, the remaining terms on the right are $O(\varepsilon^{-(2k-1)}\rho^{-q})$. Dividing by $|h_\varepsilon''(x_*) + \delta_\varepsilon''(x_*)| \ge c_0 > 0$ completes the induction for \eqref{eq:xstar-deriv-bound}.
+
+\emph{Step 3: $C^\infty$ matching and non-analyticity.}
+Writing $\log C_{2-\varepsilon,d}^{\star} - \log \TZ_{2-\varepsilon,d} = \bigl(h_\varepsilon(x_*(\varepsilon)) - h_\varepsilon(x_0(\varepsilon))\bigr) + \delta_\varepsilon(x_*(\varepsilon))$ and differentiating $k$ times using \eqref{eq:delta-partials}, \eqref{eq:xstar-deriv-bound}, and the Lipschitz property of $h_\varepsilon$ shows that $\frac{d^k}{d\varepsilon^k}(\log C_{2-\varepsilon,d}^{\star} - \log \TZ_{2-\varepsilon,d}) = O(\varepsilon^{-(2k+1)}\rho^{-q}) \to 0$ as $\varepsilon \to 0^+$ for every $k \ge 0$. Applying the exponential function preserves this vanishing, so $\lim_{p\to 2^-} \frac{d^k}{dp^k} C_{p,d}^{\star} = \frac{d^k}{dp^k} \TZ_{p,d}\big|_{p=2}$ for every $k \ge 0$. By repeated application of the mean value theorem, $p \mapsto C_p(d)$ is $C^\infty$-smooth at $p = 2$ (and hence on all of $(1,\infty)$). If $p \mapsto C_p(d)$ were real-analytic at $p = 2$, the identity theorem would force it to agree with the real-analytic branch $p \mapsto \TZ_{p,d}$ on $(2-\eta, 2)$ for some $\eta > 0$, contradicting $C_{p,d}^{\star} > \TZ_{p,d}$ from part~(ii).
 \end{proof}
 
 \section{The All-Dimensional Cubic Constant \texorpdfstring{$c_3(2)$}{c3(2)} and the \texorpdfstring{$p=4$}{p=4} Barrier}
@@ -715,10 +745,46 @@ To maximize $\Psi(2,s)^2 = \frac{2(1+s)^3}{(1+3s^2)^2}$ on $s \in [0,1]$, recall
 \end{equation}
 Every coefficient of the quadratic factor on the right is strictly positive, so $(1+3s^2)^2\varphi^5 \ge 8(1+s)^3$ for all $s \ge 0$, with equality if and only if $s = s_0$. Thus $\Psi(z,s)^2 \le \varphi^5/4$, which gives $\|A+B\|_3^6 \le (\varphi^5/4)\|H+K\|_3^6$, i.e., \eqref{eq:c3-bound}. Note that $(1+s_0)/(1-s_0) = \varphi$, $\varphi^3 - 2\varphi - 1 = 0$, and $\TZ_{3,2} = \sqrt{\varphi(\varphi+1)}/(\varphi^3+1)^{1/3} = \varphi^{3/2}/(2\varphi^2)^{1/3} = 2^{-1/3}\varphi^{5/6}$.
 
-(ii) Direct computation confirms that any weighted orthogonal direct sum $\bigoplus_{j=1}^{\ell} \alpha_j (u_j v_{j,1}^*, u_j v_{j,2}^*)$ with $\langle v_{j,1}, v_{j,2}\rangle = s_0$ satisfies $\|A+B\|_3^3 = (\sum_j \alpha_j^3)(2+2s_0)^{3/2}$ and $\||A|+|B|\|_3^3 = (\sum_j \alpha_j^3)\cdot 2(1+3s_0^2)$, attaining $2^{-1/3}\varphi^{5/6}$. Conversely, equality in \eqref{eq:c3-bound} forces equality in \eqref{eq:c3-sos}, hence $s = s_0 < 1$, which by strict negativity of \eqref{eq:c3-dz-factor} forces $z = 2$, i.e., $a = b > 0$ and $D = s_0 a^2$. Since the Schatten $3/2$-norm is strictly convex, equality in the triangle inequality \eqref{eq:c3-num} forces all four summands $H^2$, $WK^2W^*$, $HKW^*$, and $WKH$ to be positive scalar multiples of one another. Comparing norms gives $WK^2W^* = H^2$ (hence $WKW^* = H$ by uniqueness of positive square roots) and $HKW^* = s_0 H^2$. Substituting $K = W^* H W$ gives $H W^* H = s_0 H^2$, so $P_H W^* P_H = s_0 P_H$. Finally, equality in $\|H^{1/2}(H^{1/2}K)\|_{3/2} = \|H^{1/2}\|_6 \|H^{1/2}K\|_2$ forces $(H^{1/2})^6$ and $|(H^{1/2}K)^*|^2 = H^{1/2}K^2 H^{1/2}$ to be proportional (by the same Horn and von Neumann argument as Lemma~\ref{lem:master-holder}(i)), with proportionality constant fixed by $\Tr(H^{1/2}K^2 H^{1/2}) = \Tr(HK^2) = D^2/a = s_0^2 a^3 = s_0^2 \Tr(H^3)$, yielding $H^{1/2}K^2 H^{1/2} = s_0^2 H^3$.
+(ii) Direct computation confirms that any weighted orthogonal direct sum $\bigoplus_{j=1}^{\ell} \alpha_j (u_j v_{j,1}^*, u_j v_{j,2}^*)$ with $\langle v_{j,1}, v_{j,2}\rangle = s_0$ satisfies $\|A+B\|_3^3 = (\sum_j \alpha_j^3)(2+2s_0)^{3/2}$ and $\||A|+|B|\|_3^3 = (\sum_j \alpha_j^3)\cdot 2(1+3s_0^2)$, attaining $2^{-1/3}\varphi^{5/6}$. Conversely, equality in \eqref{eq:c3-bound} forces equality in \eqref{eq:c3-sos}, hence $s = s_0 < 1$, which by strict negativity of \eqref{eq:c3-dz-factor} forces $z = 2$, i.e., $a = b > 0$ and $D = s_0 a^2$. Since the Schatten $3/2$-norm is strictly convex, equality in the triangle inequality \eqref{eq:c3-num} forces all four summands $H^2$, $WK^2W^*$, $HKW^*$, and $WKH$ to be positive scalar multiples of one another. Comparing norms gives $WK^2W^* = H^2$ (hence $WKW^* = H$ by uniqueness of positive square roots) and $HKW^* = s_0 H^2$. Substituting $K = W^* H W$ gives $H W^* H = s_0 H^2$, so $P_H W^* P_H = s_0 P_H$. Finally, equality in $\|H^{1/2}(H^{1/2}K)\|_{3/2} = \|H^{1/2}\|_6 \|H^{1/2}K\|_2$ means that setting $A_0 := H^{1/2} \ge 0$ and $B_0 := |(H^{1/2}K)^*| = (H^{1/2}K^2 H^{1/2})^{1/2} \ge 0$, we have $s_j(A_0 B_0) = s_j(H^{1/2} H^{1/2} K)$ (as $(H^{1/2}K)(H^{1/2}K)^* = B_0^2$), so $\|A_0 B_0\|_{3/2} = \|A_0\|_6 \|B_0\|_2$. By Horn's multiplicative majorization $\sum_j s_j(A_0 B_0)^{3/2} \le \sum_j s_j(A_0)^{3/2} s_j(B_0)^{3/2}$ and classical H\"older with conjugate exponents $4$ and $4/3$, equality forces $s_j(A_0 B_0) = s_j(A_0)s_j(B_0)$ and $s_j(B_0)^2 = \mu\, s_j(A_0)^6$ for all $j$ and some $\mu > 0$. Squaring gives $\Tr(A_0^2 B_0^2) = \|A_0 B_0\|_2^2 = \sum_j s_j(A_0)^2 s_j(B_0)^2$, so by the equality case of von Neumann's trace inequality $A_0^2$ and $B_0^2$ commute and share an identically ordered orthonormal eigenbasis, yielding $B_0^2 = \mu\, A_0^6$, i.e., $H^{1/2}K^2 H^{1/2} = \mu\, H^3$. Taking traces gives $\mu\, a^3 = \Tr(HK^2) = D^2/a = s_0^2 a^3$, so $\mu = s_0^2$ and $H^{1/2}K^2 H^{1/2} = s_0^2 H^3$.
 
-(iii) \emph{The $p = 4$ commuting diagonal barrier.}
-We verify \eqref{eq:decoupled-hk} at $p \in \{2, 3, 4\}$:
+(iii) \emph{Exact $p = 4$ commuting threshold.}
+First we prove that for all real $h, k \ge 0$ and every $p \ge 2$,
+\begin{equation}\label{eq:pointwise-superadd}
+  (h + k)^p \ge h^p + k^p + (2^p - 2)(hk)^{p/2}.
+\end{equation}
+If $hk = 0$, \eqref{eq:pointwise-superadd} is immediate; otherwise by homogeneity set $h = e^z, k = e^{-z}$ with $z \ge 0$, reducing \eqref{eq:pointwise-superadd} to $F(z) := 2^p \cosh^p z - 2\cosh(pz) \ge 2^p - 2 = F(0)$. We have $F'(z) = 2p(2^{p-1}\cosh^{p-1}z\sinh z - \sinh(pz))$. For fixed $z > 0$, define $\eta(p) := \log(2^{p-1}\cosh^{p-1}z\sinh z) - \log\sinh(pz)$. Then $\eta(2) = 0$ (since $2\cosh z\sinh z = \sinh(2z)$), and for every $p \ge 2$, writing $w := e^{-2z} \in (0,1)$,
+\[
+  \eta'(p) = \log(2\cosh z) - z\coth(pz)
+  \ge \log(2\cosh z) - z\coth(2z)
+  = \log(1+w) - \frac{w^2\log(1/w)}{1-w^2}.
+\]
+Because $\log u < (u - u^{-1})/2$ for all $u > 1$ (applied to $u = 1/w$) and $\log(1+w) > w\log 2 > w/2$ on $(0,1)$, we have $\frac{w^2\log(1/w)}{1-w^2} < \frac{w^2(w^{-1}-w)}{2(1-w^2)} = \frac{w}{2} < \log(1+w)$, so $\eta'(p) > 0$. Thus $\eta(p) \ge 0$ for all $p \ge 2$, which implies $F'(z) \ge 0$ and hence \eqref{eq:pointwise-superadd}.
+
+Next, for $p \in [2, 4]$, consider $g_p(t) := \frac{1}{2}\bigl((1+t^{2/p})^p + (1-t^{2/p})^p\bigr)$ on $t \in [0, 1]$. We prove that $g_p$ is convex on $[0, 1]$. Setting $s := t^{2/p} \in (0, 1)$ (so $dt = \frac{p}{2} s^{p/2-1} ds$), direct differentiation gives
+\[
+  g_p'(t) = \bigl((1+s)^{p-1} - (1-s)^{p-1}\bigr) s^{1-p/2}.
+\]
+Differentiating $g_p'(t)$ with respect to $s$ yields $s^{-p/2}/2$ times
+\[
+  p s\bigl((1+s)^{p-2} + (1-s)^{p-2}\bigr) - (p-2)\bigl((1+s)^{p-2} - (1-s)^{p-2}\bigr).
+\]
+At $p = 2$ this equals $4s > 0$. For $p \in (2, 4]$, set $\alpha := p - 2 \in (0, 2]$; nonnegativity rearranges to
+\[
+  (1+s)^\alpha\bigl((\alpha+2)s - \alpha\bigr) + (1-s)^\alpha\bigl((\alpha+2)s + \alpha\bigr) \ge 0.
+\]
+This is trivial when $(\alpha+2)s \ge \alpha$; when $0 < s < \frac{\alpha}{\alpha+2}$, it is equivalent to $\alpha\log\frac{1+s}{1-s} \le \log\frac{1 + \frac{\alpha+2}{\alpha}s}{1 - \frac{\alpha+2}{\alpha}s}$, which holds term-by-term in the Maclaurin series $2\sum_{j=0}^{\infty} \frac{y^{2j+1}}{2j+1}$ because $\frac{\alpha+2}{\alpha} = 1 + \frac{2}{\alpha} \ge 2 \ge \alpha$, whence $\bigl(\frac{\alpha+2}{\alpha}\bigr)^{2j+1} \ge \alpha$ for all $j \ge 0$. Thus $g_p''(t) \ge 0$ on $(0,1)$, so $g_p(t)$ lies below the chord joining $(0, 1)$ and $(1, 2^{p-1})$:
+\begin{equation}\label{eq:gp-chord}
+  \frac{(1+t^{2/p})^p + (1-t^{2/p})^p}{2} \le 1 + (2^{p-1} - 1) t \qquad \forall t \in [0, 1],\; p \in [2, 4].
+\end{equation}
+Now let $H, K \ge 0$ be any commuting positive semidefinite matrices with $\|H\|_p = \|K\|_p = 1$, jointly diagonalized with eigenvalues $(h_i, k_i)_{i=1}^{n}$, and let $D := \|HK\|_{p/2} = (\sum_{i=1}^{n} (h_i k_i)^{p/2})^{2/p} \in [0,1]$. Summing \eqref{eq:pointwise-superadd} over $i = 1,\dots,n$ and applying \eqref{eq:gp-chord} at $t = D^{p/2}$ yields
+\[
+  \|H+K\|_p^p = \sum_{i=1}^{n} (h_i + k_i)^p
+  \ge 2 + (2^p - 2) D^{p/2}
+  \ge (1 + D)^p + (1 - D)^p,
+\]
+proving \eqref{eq:decoupled-hk} for all commuting pairs $(H,K)$ across the entire interval $p \in [2, 4]$.
+
+For general non-commuting pairs $(H,K)$ with $\|H\|_p = \|K\|_p = 1$, we verify \eqref{eq:decoupled-hk} at $p \in \{2, 3, 4\}$:
 \begin{itemize}[leftmargin=1.8em]
   \item At $p = 2$: $\|H+K\|_2^2 = 2 + 2\Tr(HK)$ while $(1+\|HK\|_1)^2 + (1-\|HK\|_1)^2 = 2 + 2\|HK\|_1^2$. Since $\Tr(HK) = \|H^{1/2}K^{1/2}\|_2^2$ and
   \[
@@ -842,8 +908,8 @@ All algebraic identities, sum-of-squares certificates, exact rational enclosures
 \begin{enumerate}[leftmargin=2em]
   \item \textbf{Zero-float exact arithmetic (\texttt{verify/verify\_zero\_float.py}):} self-audited AST $(0,0,0)$ (zero float literals, zero \texttt{float()} calls, zero floating-point imports), passing 182 exact rational and $\Q[\sqrt{17}]$, $\Q[\sqrt{5}]$ certificates covering Theorems~\ref{thm:rank1-rigidity}, \ref{thm:cubic}, \ref{thm:analytic}, and~\ref{thm:benchmark}.
   \item \textbf{High-precision arithmetic (\texttt{verify/hp\_check.py}):} 60-digit and 140-digit \texttt{mpmath} verification passing 119 checks (\texttt{HP\_ALL\_PASS}), including the $m=3, n=2$ non-equiangular tight frame to error $1.56\times 10^{-61}$ and instanton asymptotics down to $\varepsilon = 0.01$.
-  \item \textbf{Independent test suite with adversarial controls (\texttt{verify/test\_suite.py}):} 45/45 tests passing under \texttt{pytest -W error}, including randomized complex arbitrary-rank tests, non-equiangular tight frames, rank-two perturbations, cone perturbations, Tang and Zhang failures, $p > 4$ commuting diagonal failures, and AST auditor negative controls.
-  \item \textbf{Pure-\texttt{Init} Lean 4.36.0 formalization (\texttt{lean/LeeTangZhangSharp.lean}):} 26 kernel-checked theorems compiled with \texttt{-DwarningAsError=true}, zero Mathlib imports, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice} (19 theorems use no axioms, 5 use only \texttt{propext}, and 2 use only \texttt{propext} and \texttt{Quot.sound}), including universally quantified zero-calculus sum-of-squares proofs for both \eqref{eq:sos17} and \eqref{eq:c3-sos}.
+  \item \textbf{Independent test suite with adversarial controls (\texttt{verify/test\_suite.py}):} 58/58 tests passing under \texttt{pytest -W error}, including randomized complex arbitrary-rank tests, non-equiangular tight frames, rank-two perturbations, cone perturbations, Tang and Zhang failures, commuting $p \in [2,4]$ verification and $p > 4$ diagonal counterexamples, and AST auditor negative controls.
+  \item \textbf{Pure-\texttt{Init} Lean 4.36.0 formalization (\texttt{lean/LeeTangZhangSharp.lean}):} 26 kernel-checked theorems compiled with \texttt{-DwarningAsError=true}, zero Mathlib imports, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice} (19 theorems use no axioms, 5 use only \texttt{propext}, and 2 use only \texttt{propext} and \texttt{Quot.sound}). The Lean file formally mechanizes all core scalar algebraic identities, universally quantified zero-calculus sum-of-squares certificates for \eqref{eq:sos17} and \eqref{eq:c3-sos}, exact $\Q[\sqrt{17}]$ and $\Q[\sqrt{5}]$ reductions, rational enclosures \eqref{eq:benchmark-chain}, uniqueness-kernel algebraic inequalities, commuting $p=5,6$ barrier certificates, and the $m=3, n=2$ tight-frame balance identities; the operator-theoretic matrix steps (polar factorization, Horn majorization, Schatten and H\"older, and von Neumann trace equality) are proved analytically in Sections~\ref{sec:fixed-dim} and~\ref{sec:cubic} and stress-tested numerically in Layers 2 and 3.
   \item \textbf{Clean build and CI:} one-command reproduction via \texttt{./run\_all.sh} and automated GitHub Actions continuous integration covering Python, Lean 4.36.0, and LaTeX.
 \end{enumerate}
 
