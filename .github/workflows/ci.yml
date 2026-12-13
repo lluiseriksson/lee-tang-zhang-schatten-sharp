@@ -1,0 +1,64 @@
+name: Verify All 5 Layers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip mpmath numpy pytest
+      - name: Layer 1 - Zero-Float Exact-Q Verifier
+        run: python verify/verify_zero_float.py
+      - name: Layer 2 - High-Precision mpmath Verifier
+        run: python verify/hp_check.py
+      - name: Layer 3 - Pytest -W error with Adversarial Controls
+        run: PYTHONPATH=verify python -m pytest -W error -v verify/test_suite.py
+
+  lean-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Layer 4 - Pure Init-Only Lean 4.36.0 Build and Axiom Audit
+        working-directory: lean
+        run: |
+          lake build
+          if grep -nE '\b(sorry|admit|native_decide)\b' LeeTangZhangSharp.lean; then
+            echo "FORBIDDEN TACTIC FOUND"
+            exit 1
+          fi
+          lean -DwarningAsError=true LeeTangZhangSharp.lean > axioms.log
+          cat axioms.log
+          if grep -E 'Classical\.choice|sorryAx|Lean\.ofReduceBool' axioms.log; then
+            echo "FORBIDDEN AXIOM FOUND"
+            exit 1
+          fi
+
+  paper-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern
+      - name: Layer 5 - Clean LaTeX Build (Zero Warnings/Overfull/Underfull)
+        working-directory: paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
+          if grep -E 'Warning|Overfull|Underfull' main.log; then
+            echo "LATEX WARNING OR OVERFULL/UNDERFULL FOUND"
+            exit 1
+          fi
